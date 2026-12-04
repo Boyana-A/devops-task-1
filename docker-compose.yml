@@ -1,10 +1,10 @@
 version: '3.8'
 
 services:
-  devops_postgresql:
+  devops-postgresql:
     image: postgres:15.2
     command: postgres -c 'max_connections=500'
-    container_name: devops_postgresql
+    container_name: devops-postgresql
     restart: unless-stopped
     volumes:
       - postgresql-data:/var/lib/postgresql/data
@@ -15,12 +15,12 @@ services:
     ports:
       - 5432:5432
 
-  devops_pgadmin:
+  devops-pgadmin:
     image: dpage/pgadmin4
-    container_name: devops_pgadmin
+    container_name: devops-pgadmin
     restart: unless-stopped
     depends_on:
-      devops_postgresql:
+      devops-postgresql:
         condition: service_started
     volumes:
       - pgadmin-data:/var/lib/pgadmin
