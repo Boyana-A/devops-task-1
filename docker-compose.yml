@@ -1,10 +1,12 @@
 version: '3.8'
-
+name: challenge1
 services:
   devops-postgresql:
     image: postgres:15.2
     command: postgres -c 'max_connections=500'
     container_name: devops-postgresql
+    networks: 
+      - isolated
     restart: unless-stopped
     volumes:
       - postgresql-data:/var/lib/postgresql/data
@@ -15,6 +17,8 @@ services:
   devops-pgadmin:
     image: dpage/pgadmin4
     container_name: devops-pgadmin
+    networks: 
+      - isolated
     restart: unless-stopped
     depends_on:
       devops-postgresql:
