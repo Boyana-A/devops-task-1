@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  postgresql:
+    image: postgres:15.2
+    command: postgres -c 'max_connections=500'
+    container_name: postgresql
+    restart: unless-stopped
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    ports:
+      - 5432:5432
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: unless-stopped
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@blubito.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - 5050:80
