@@ -8,10 +8,7 @@ services:
     restart: unless-stopped
     volumes:
       - postgresql-data:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_HOST_AUTH_METHOD=trust
+    env_file: postgres.env
     ports:
       - 5432:5432
 
@@ -24,9 +21,7 @@ services:
         condition: service_started
     volumes:
       - pgadmin-data:/var/lib/pgadmin
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@blubito.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+    env_file: pgadmin.env
     ports:
       - 5050:80
 
