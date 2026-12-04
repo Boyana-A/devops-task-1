@@ -19,6 +19,9 @@ services:
     image: dpage/pgadmin4
     container_name: devops_pgadmin
     restart: unless-stopped
+    depends_on:
+      devops_postgresql:
+        condition: service_started
     volumes:
       - pgadmin-data:/var/lib/pgadmin
     environment:
